@@ -3750,6 +3750,9 @@ function loadData() {
               "江苏省",
               "四川省",
             ][i % 7];
+          // 广东、江苏二模使用不同的示例题，按各卷的实际选题状态显示「已加入」。
+          const isGuangdongMathMock =
+            state.subject === "数学" && region === "广东省" && type === "二模";
           return {
             isDemo: true,
             level: ["普通", "精品", "特供"][Math.floor(i / 7)],
@@ -3764,8 +3767,12 @@ function loadData() {
             references: 126 + ((i * 83) % 750),
             updated: `${year}-11-${String(25 - (i % 20)).padStart(2, "0")}`,
             questionIds: resourceLibrary.questionRows
-              .filter((q) => !/^REAL-/.test(q.id))
-              .slice(0, 5)
+              .filter((q) =>
+                isGuangdongMathMock
+                  ? /^REAL-PAPER-2025-II-Q/.test(q.id)
+                  : !/^REAL-/.test(q.id),
+              )
+              .slice(0, isGuangdongMathMock ? 4 : 5)
               .map((q) => q.id),
           };
         });
